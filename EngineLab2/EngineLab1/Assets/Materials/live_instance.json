@@ -1,0 +1,5 @@
+{
+  "parent": "Assets/Materials/gold.json",
+  "baseColor": {"r": 80, "g": 255, "b": 180, "a": 255},
+  "states": {"blend": false, "depthTest": true, "depthWrite": true}
+}

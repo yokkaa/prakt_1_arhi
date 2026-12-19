@@ -1,0 +1,18 @@
+{
+  "tag": "Game Mode",
+  "components": {},
+  "behaviour": {
+    "script": "bootstrap.lua",
+    "fields": {
+      "ROUND_SECONDS": 30,
+      "REQUIRED_PICKUPS": 5,
+      "PICKUP_RADIUS": 1.1,
+      "REQUIRE_INTERACT": false,
+      "TITLE": "GEM RUN - Lua gameplay",
+      "GEM_COUNT": 10,
+      "OBSTACLE_COUNT": 12,
+      "OBSTACLES_ENABLED": true,
+      "RANDOM_SEED": 0
+    }
+  }
+}

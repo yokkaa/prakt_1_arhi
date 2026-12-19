@@ -1,0 +1,84 @@
+name: Lab 5 - build and release
+
+on:
+  push:
+    branches: [sem2-lab5]
+    tags: ['lab5-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: получить исходники нужного коммита
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: true
+
+      - name: подключить msbuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: подключить nuget
+        uses: NuGet/setup-nuget@v3
+
+      - name: собрать и упаковать
+        run: ./scripts/build-release.ps1
+
+      - name: сохранить оба архива
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab5-packages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: сохранить журнал сборки
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab5-build-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/build.binlog
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    # обычный push только собирает архивы, релиз создается по тегу
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/lab5-v')
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: получить архивы уже выполненной сборки
+        uses: actions/download-artifact@v4
+        with:
+          name: lab5-packages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packages
+
+      - name: опубликовать релиз
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $meta = Get-Content packages/build-info.json -Raw | ConvertFrom-Json
+          if ($meta.commitSHA -ne $env:GITHUB_SHA) { throw 'не совпал коммит сборки' }
+          $runtime = Join-Path packages "engine-$($meta.buildId)-runtime.zip"
+          $symbols = Join-Path packages "engine-$($meta.buildId)-symbols.zip"
+          foreach ($file in @($runtime, $symbols, 'packages/release-notes.md')) {
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "нет файла: $file" }
+          }
+          # архивы не пересобираем: публикуем ровно то, что создала задача build
+          gh release create $env:RELEASE_TAG $runtime $symbols --verify-tag --title "Engine $env:RELEASE_TAG" --notes-file packages/release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'публикация релиза завершилась ошибкой' }

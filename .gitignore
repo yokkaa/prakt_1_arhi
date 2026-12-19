@@ -1,0 +1,13 @@
+﻿
+/artifacts/
+/EngineLab2/EngineLab1/BuildInfo.generated.h
+
+**/.vs/
+**/obj/
+**/x64/
+/EngineLab2/EngineLab1/bin/
+/EngineLab2/bin/
+**/*.vcxproj.user
+**/imgui.ini
+**/BenchmarkResults/
+**/*.zip

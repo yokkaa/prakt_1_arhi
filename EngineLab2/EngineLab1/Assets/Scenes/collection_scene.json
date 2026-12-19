@@ -1,0 +1,130 @@
+{
+  "entities": [
+    {
+      "tag": "Ground Platform",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": -0.25,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 14,
+          "y": 0.5,
+          "z": 14
+        }
+      },
+      "meshRenderer": {
+        "mesh": "Assets/Models/unit_cube.obj",
+        "material": "Assets/Materials/arena.json"
+      },
+      "collider": {
+        "type": "box",
+        "halfExtents": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.5
+        },
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounciness": 0,
+        "friction": 0.6,
+        "isTrigger": false
+      }
+    },
+    {
+      "tag": "Player Cube",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0.55,
+          "z": 4.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 0.8,
+          "y": 0.8,
+          "z": 0.8
+        }
+      },
+      "meshRenderer": {
+        "mesh": "Assets/Models/unit_cube.obj",
+        "material": "Assets/Materials/player_blue.json"
+      },
+      "collider": {
+        "type": "box",
+        "halfExtents": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.5
+        },
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounciness": 0,
+        "friction": 0.6,
+        "isTrigger": false
+      },
+      "rigidbody": {
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "acceleration": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "mass": 1,
+        "useGravity": true
+      },
+      "playerController": {
+        "moveSpeed": 5,
+        "jumpImpulse": 6,
+        "grounded": false
+      }
+    },
+    {
+      "tag": "Main Camera",
+      "camera": {
+        "position": {
+          "x": 0,
+          "y": 13,
+          "z": 15
+        },
+        "forward": {
+          "x": 0,
+          "y": -0.6427876096865393,
+          "z": -0.766044443118978
+        },
+        "up": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "fov": 50,
+        "aspectRatio": 1.3333333333333333,
+        "nearPlane": 0.1,
+        "farPlane": 100,
+        "yaw": -90,
+        "pitch": -40,
+        "active": true
+      }
+    }
+  ]
+}

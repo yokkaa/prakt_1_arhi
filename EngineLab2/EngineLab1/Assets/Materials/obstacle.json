@@ -1,0 +1,5 @@
+{
+  "texture": "Assets/Textures/obstacle.png",
+  "vertexShader": "Assets/Shaders/basic.vert",
+  "fragmentShader": "Assets/Shaders/basic.frag"
+}

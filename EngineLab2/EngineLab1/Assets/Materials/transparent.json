@@ -1,0 +1,5 @@
+{
+  "parent": "Assets/Materials/live_instance.json",
+  "baseColor": {"a": 100},
+  "states": {"blend": true, "depthTest": true, "depthWrite": false}
+}

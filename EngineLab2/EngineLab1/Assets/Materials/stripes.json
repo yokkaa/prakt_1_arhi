@@ -1,0 +1,5 @@
+{
+  "parent": "Assets/Materials/player_blue.json",
+  "fragmentShader": "Assets/Shaders/stripes.frag",
+  "constants": {"frequency": 12.0, "accent": [1.0, 0.2, 0.6]}
+}

@@ -1,0 +1,28 @@
+{
+  "tag": "Obstacle",
+  "components": {
+    "transform": {
+      "scale": [
+        1,
+        2.4,
+        1
+      ]
+    },
+    "meshRenderer": {
+      "mesh": "Assets/Models/unit_cube.obj",
+      "material": "Assets/Materials/obstacle.json"
+    },
+    "collider": {
+      "halfExtents": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "isTrigger": false
+    }
+  },
+  "behaviour": {
+    "script": "",
+    "fields": {}
+  }
+}

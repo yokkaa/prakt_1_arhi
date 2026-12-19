@@ -1,0 +1,5 @@
+{
+  "texture": "Assets/Textures/arena.png",
+  "vertexShader": "Assets/Shaders/basic.vert",
+  "fragmentShader": "Assets/Shaders/basic.frag"
+}

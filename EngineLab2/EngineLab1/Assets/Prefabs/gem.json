@@ -1,0 +1,24 @@
+{
+  "tag": "Gem",
+  "components": {
+    "transform": {
+      "scale": [
+        0.75,
+        1,
+        0.75
+      ]
+    },
+    "meshRenderer": {
+      "mesh": "Assets/Models/gem.obj",
+      "material": "Assets/Materials/gold.json"
+    }
+  },
+  "behaviour": {
+    "script": "gem.lua",
+    "fields": {
+      "ROTATION_SPEED": 90.0,
+      "BOB_AMPLITUDE": 0.12,
+      "BOB_FREQUENCY": 3.0
+    }
+  }
+}
